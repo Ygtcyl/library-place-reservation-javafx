@@ -10,9 +10,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 public class ReservationCrudOperations {
-    static final String DB_URL = "jdbc:postgresql://localhost:5432/postgres";
-    static final String USER = "postgres";
-    static final String PASS = "silyaz";
+    static final String DB_URL = System.getenv().getOrDefault("DB_URL", "jdbc:postgresql://localhost:5432/postgres");
+    static final String USER = System.getenv().getOrDefault("DB_USERNAME", "postgres");
+    static final String PASS = System.getenv().getOrDefault("DB_PASSWORD", "postgres");
 
     // Get a reservation by studentId and placeId
     public Optional<Reservation> getReservationByStudentAndPlace(int studentId, int placeId) {

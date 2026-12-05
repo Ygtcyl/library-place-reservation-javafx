@@ -6,9 +6,9 @@ import java.sql.*;
 import java.util.Optional;
 
 public class StudentCrudOperation {
-    static final String DB_URL = "jdbc:postgresql://localhost:5432/postgres";
-    static final String USER = "postgres";
-    static final String PASS = "silyaz";
+    static final String DB_URL = System.getenv().getOrDefault("DB_URL", "jdbc:postgresql://localhost:5432/postgres");
+    static final String USER = System.getenv().getOrDefault("DB_USERNAME", "postgres");
+    static final String PASS = System.getenv().getOrDefault("DB_PASSWORD", "postgres");
 
     // Get a student by id
     public Optional<Student> getStudentById(int id) {

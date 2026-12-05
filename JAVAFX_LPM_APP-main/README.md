@@ -1,1 +1,0 @@
-# JAVAFX_LPM_APP

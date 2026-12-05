@@ -10,9 +10,9 @@ import java.sql.SQLException;
 import java.util.Optional;
 
 public class PlaceCrudOperations {
-    static final String DB_URL = "jdbc:postgresql://localhost:5432/postgres";
-    static final String USER = "postgres";
-    static final String PASS = "silyaz";
+    static final String DB_URL = System.getenv().getOrDefault("DB_URL", "jdbc:postgresql://localhost:5432/postgres");
+    static final String USER = System.getenv().getOrDefault("DB_USERNAME", "postgres");
+    static final String PASS = System.getenv().getOrDefault("DB_PASSWORD", "postgres");
 
     // Get a place by id
     public Optional<Place> getPlaceById(int id) {

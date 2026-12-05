@@ -1,22 +1,58 @@
-# Library-Management-System
-A simple and efficient Library Management System developed to manage book inventories, track borrowing processes, and handle member registrations. This project serves as a practical application of OOP principles.
+# Library Place Reservation — JavaFX Desktop App
 
-# Features
+> Part 1 of a three-stage project: **JavaFX desktop app** → [Spring Boot REST API](https://github.com/Ygtcyl/library-place-reservation-api) → [Full-stack React app](https://github.com/Ygtcyl/library-place-reservation-fullstack)
 
-  Book Management: Add, remove, and track books within the library.
-  Placement Logic: Organize books based on categories or specific shelf locations.
-  Search & Filter: Quickly find books and their current positions.
+A desktop application for reserving study places (building / floor / room / seat) in a university library. Students, places and reservations are managed through JavaFX forms and stored in PostgreSQL using plain JDBC.
 
-# Technologies Used
+## Features
 
-  C# / .NET (Projenin ana dili)
-  Local Data Storage (Veya kullanılan veritabanı türü)
+- **Students:** add, find, update and delete students; a student's reservations are counted and cleaned up before the student is deleted
+- **Places:** manage places by building, floor, room and seat number
+- **Reservations:** book a place for a student on a given date and duration; update or cancel a reservation
+- Separate FXML screens for each entity, opened from a main menu
 
-# Prerequisites
+## Tech Stack
 
-  .NET SDK (version x.x)
-  Visual Studio or VS Code
+- Java 24, JavaFX 21 (FXML), ControlsFX
+- PostgreSQL, JDBC (`PreparedStatement`)
+- Maven (wrapper included)
 
-# Usage
+## Project Structure
 
- Run the application and follow the on-screen instructions to manage your library's layout and inventory.
+```
+src/main/java/com/sau/lpm/lpm_p1/
+├── LpmApplication.java   # JavaFX entry point
+├── controller/           # FXML controllers (Main, Student, Place, Reservation)
+├── db/                   # JDBC CRUD operations for each table
+└── dto/                  # Student, Place, Reservation data classes
+src/main/resources/
+├── LPM.sql               # Schema + sample data
+└── com/sau/lpm/lpm_p1/   # FXML views
+```
+
+## Getting Started
+
+1. Create the tables and sample data:
+   ```bash
+   psql -U postgres -d postgres -f src/main/resources/LPM.sql
+   ```
+2. Set your database credentials (defaults: `jdbc:postgresql://localhost:5432/postgres`, user `postgres`, password `postgres`):
+   ```bash
+   export DB_URL=jdbc:postgresql://localhost:5432/postgres
+   export DB_USERNAME=postgres
+   export DB_PASSWORD=your_password
+   ```
+3. Run the app:
+   ```bash
+   ./mvnw clean javafx:run
+   ```
+
+## Database Schema
+
+| Table | Columns |
+|---|---|
+| `student` | `id`, `name`, `address` |
+| `place` | `id`, `building`, `floor`, `room`, `seat` |
+| `reservation` | `student_id` → student, `place_id` → place, `date`, `duration` (PK: student, place, date) |
+
+Developed as a course project at Sakarya University.
